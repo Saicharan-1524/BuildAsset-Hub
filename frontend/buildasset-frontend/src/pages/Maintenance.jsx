@@ -1,0 +1,4 @@
+import CrudPage from '../components/CrudPage'
+export default function Maintenance({items,setItems,readOnly=false}) {
+ return <CrudPage title="Maintenance" description="Plan preventive maintenance and keep equipment safe and operational." items={items} setItems={setItems} searchKeys={['equipmentName','type','dueDate','status']} columns={[{key:'equipmentName',label:'EQUIPMENT'},{key:'type',label:'SERVICE / MAINTENANCE'},{key:'dueDate',label:'DUE DATE'},{key:'status',label:'STATUS',status:true}]} fields={[{name:'equipmentName',label:'Equipment name'},{name:'type',label:'Maintenance type'},{name:'dueDate',label:'Due date',type:'date'},{name:'status',label:'Status',options:['SCHEDULED','IN_PROGRESS','COMPLETED']}]} readOnly={readOnly} readOnlyMessage="Maintenance is unavailable in backend mode because no maintenance API is configured."/>
+}
